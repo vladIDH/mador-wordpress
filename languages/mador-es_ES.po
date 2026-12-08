@@ -1,7 +1,7 @@
 # Mador — español.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mador 1.2.0\n"
+"Project-Id-Version: Mador 1.3.0\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -30,7 +30,7 @@ msgstr "Mostrar el enlace «Medido y escrito con Mador» debajo de las preguntas
 msgid "Off by default. When on, a small nofollow link to the page on Mador your questions and answers come from appears under the [mador-faq] block. The plugin adds no other link to your site on its own: the badge and the certificate appear only where you place their shortcodes."
 msgstr "Desactivado hasta que lo actives. Cuando está activado, debajo del bloque [mador-faq] aparece un pequeño enlace nofollow a la página de Mador de la que vienen tus preguntas y respuestas. Por sí solo el plugin no añade otros enlaces a tu sitio: el distintivo y el certificado aparecen solo donde pongas sus shortcodes."
 
-msgid "The ten characters at the end of your report address: mador.ai/r/XXXXXXXXXX. You can paste the whole address — the plugin keeps the code."
+msgid "The ten characters at the end of your report address: mador.ai/r/XXXXXXXXXX. You can paste the whole address: the plugin keeps the code."
 msgstr "Los diez caracteres del final de la dirección de tu informe: mador.ai/r/XXXXXXXXXX. Puedes pegar la dirección entera: el plugin se queda con el código."
 
 msgid "Italian"
@@ -150,3 +150,36 @@ msgstr "Desconectar"
 
 msgid "Disconnecting leaves every published page on your site."
 msgstr "Al desconectar, todas las páginas publicadas se quedan en tu sitio."
+
+msgid "Visits from assistants"
+msgstr "Visitas desde asistentes"
+
+msgid "Count the visits that come from AI assistants (ChatGPT, Perplexity, Gemini and others)"
+msgstr "Contar las visitas que llegan desde asistentes de IA (ChatGPT, Perplexity, Gemini y los demás)"
+
+msgid "Your public pages load a small script from mador.ai. Like any script from another site, loading it lets mador.ai see the IP address and browser of the visitor, which Mador does not store. The script sends Mador the page and the assistant only when a visitor arrives from an assistant; for other visits it sends nothing more. Private and password-protected pages are left out. No cookies: Mador keeps daily counts, shown in your Mador area next to the measurement. Untick and save to turn it off."
+msgstr "Tus páginas públicas cargan un pequeño script de mador.ai. Como cualquier script de otro sitio, cargarlo deja ver a mador.ai la dirección IP y el navegador del visitante, que Mador no guarda. El script envía a Mador la página y el asistente solo cuando un visitante llega desde un asistente; para las demás visitas no envía nada más. Las páginas privadas y las protegidas con contraseña quedan fuera. Sin cookies: Mador guarda los recuentos diarios, que ves en tu área de Mador junto a la medición. Para apagarlo, quita la marca y guarda."
+
+msgid "When you save the code, the plugin also adds the Mador visits line to your pages: it counts the visits arriving from an AI assistant, and your Mador area shows them next to the measurement. You can turn it off below, under “Visits from assistants”."
+msgstr "Cuando guardas el código, el plugin añade también a tus páginas la línea de visitas de Mador: cuenta las visitas que llegan desde un asistente de IA, y tu área de Mador las muestra junto a la medición. La apagas aquí abajo, en «Visitas desde asistentes»."
+
+msgid "The visits line is on. You can turn it off here, under “Visits from assistants”."
+msgstr "La línea de visitas está encendida. La apagas aquí, en «Visitas desde asistentes»."
+
+msgid "Turn on the count of visits from AI assistants"
+msgstr "Activa el recuento de las visitas desde los asistentes"
+
+msgid "Mador can add a small line to the pages of this site that counts the visits arriving from ChatGPT, Perplexity, Gemini and other assistants. Your Mador area then shows them next to the measurement. It is off on this site until you turn it on. No cookies, and Mador does not store the IP address of visitors."
+msgstr "Mador puede añadir a las páginas de este sitio una pequeña línea que cuenta las visitas que llegan desde ChatGPT, Perplexity, Gemini y los demás asistentes. Tu área de Mador las muestra luego junto a la medición. En este sitio está apagada hasta que la enciendas. Sin cookies, y Mador no guarda la dirección IP de los visitantes."
+
+msgid "Turn it on"
+msgstr "Actívalo"
+
+msgid "Not now"
+msgstr "Ahora no"
+
+msgid "What the line sends"
+msgstr "Qué envía la línea"
+
+msgid "Sorry, you are not allowed to do that."
+msgstr "No tienes permiso para hacerlo."

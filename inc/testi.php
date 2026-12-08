@@ -17,9 +17,9 @@ function mador_testi(): array {
 	return array(
 		// `%s` is the site name, usually the business name.
 		'badge_alt'          => array(
-			'it' => '%s — misurato da Mador',
-			'en' => '%s — measured by Mador',
-			'es' => '%s — medido por Mador',
+			'it' => '%s, misurato da Mador',
+			'en' => '%s, measured by Mador',
+			'es' => '%s, medido por Mador',
 		),
 		'certificato_titolo' => array(
 			'it' => 'Certificato di misura',

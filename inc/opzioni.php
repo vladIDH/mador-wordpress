@@ -1,6 +1,6 @@
 <?php
 /**
- * Options: three fields (report code, language, credit link) and every
+ * Options: four fields (report code, language, credit link, visits line) and every
  * address derived from them.
  *
  * One option, `mador_opzioni`, holding an array: one read, one sanitizer,
@@ -45,18 +45,53 @@ const MADOR_BADGE_H = 64;
  * administrator turns it on (WordPress.org guideline 10, no links on the
  * public site without asking).
  *
- * @return array{codice: string, lingua: string, fonte: bool}
+ * `visite` is the visits line (`inc/visite.php`), in three states:
+ * - no option saved yet (a new install): on, so the line starts once the
+ *   report code is saved, with the checkbox ticked under the code field;
+ * - option saved without the key (a site updated from 1.2.0 or earlier):
+ *   off, until the administrator turns it on from the dashboard notice or
+ *   the settings (`mador_visite_da_decidere()`);
+ * - option saved with the key: what the administrator chose.
+ *
+ * @return array{codice: string, lingua: string, fonte: bool, visite: bool}
  */
 function mador_opzioni(): array {
-	$salvate = get_option( MADOR_OPZIONE, array() );
-	if ( ! is_array( $salvate ) ) {
+	$salvate = get_option( MADOR_OPZIONE, null );
+	$nuova   = ! is_array( $salvate );
+	if ( $nuova ) {
 		$salvate = array();
 	}
 	return array(
 		'codice' => isset( $salvate['codice'] ) ? (string) $salvate['codice'] : '',
 		'lingua' => isset( $salvate['lingua'] ) ? (string) $salvate['lingua'] : 'it',
 		'fonte'  => ! empty( $salvate['fonte'] ),
+		'visite' => $nuova || ! empty( $salvate['visite'] ),
 	);
+}
+
+/**
+ * Whether the visits line still waits for the administrator's choice: a
+ * report code is saved, but the options were saved before 1.3.0, without
+ * the `visite` key. Only then the dashboard notice appears.
+ */
+function mador_visite_da_decidere(): bool {
+	$salvate = get_option( MADOR_OPZIONE, null );
+	return is_array( $salvate ) && ! array_key_exists( 'visite', $salvate ) && '' !== mador_codice();
+}
+
+/**
+ * Sets the visits line on or off, keeping the other options as they are.
+ *
+ * @param bool $accesa On or off.
+ */
+function mador_imposta_visite( bool $accesa ): void {
+	$salvate = get_option( MADOR_OPZIONE, array() );
+	$salvate = is_array( $salvate ) ? $salvate : array();
+
+	// `mador_sanifica()` runs on this too (Settings API filter) and keeps
+	// stored booleans as they are: `(string) true` is "1".
+	$salvate['visite'] = $accesa;
+	update_option( MADOR_OPZIONE, $salvate );
 }
 
 /** The saved report code, cleaned, or an empty string. */
@@ -75,6 +110,12 @@ function mador_lingua(): string {
 function mador_fonte(): bool {
 	$o = mador_opzioni();
 	return $o['fonte'];
+}
+
+/** Whether the visits line is on. */
+function mador_visite(): bool {
+	$o = mador_opzioni();
+	return $o['visite'];
 }
 
 /**
@@ -122,7 +163,8 @@ function mador_lingua_pulita( string $grezza ): string {
 /**
  * Sanitize callback for the Settings API.
  *
- * An unticked checkbox is not posted at all, so a missing `fonte` means off.
+ * An unticked checkbox is not posted at all, so a missing `fonte` or
+ * `visite` in a submitted form means off.
  *
  * @param mixed $grezze The posted `mador_opzioni` array.
  */
@@ -132,6 +174,7 @@ function mador_sanifica( $grezze ): array {
 		'codice' => mador_codice_pulito( isset( $grezze['codice'] ) ? sanitize_text_field( (string) $grezze['codice'] ) : '' ),
 		'lingua' => mador_lingua_pulita( isset( $grezze['lingua'] ) ? sanitize_key( (string) $grezze['lingua'] ) : '' ),
 		'fonte'  => isset( $grezze['fonte'] ) && '1' === sanitize_key( (string) $grezze['fonte'] ),
+		'visite' => isset( $grezze['visite'] ) && '1' === sanitize_key( (string) $grezze['visite'] ),
 	);
 }
 
