@@ -3,7 +3,7 @@
 # This file is distributed under the GPL-2.0-or-later license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Mador 1.2.0\n"
+"Project-Id-Version: Mador 1.3.0\n"
 "Report-Msgid-Bugs-To: https://mador.ai\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -39,7 +39,7 @@ msgid "Off by default. When on, a small nofollow link to the page on Mador your 
 msgstr ""
 
 #: inc/impostazioni.php
-msgid "The ten characters at the end of your report address: mador.ai/r/XXXXXXXXXX. You can paste the whole address — the plugin keeps the code."
+msgid "The ten characters at the end of your report address: mador.ai/r/XXXXXXXXXX. You can paste the whole address: the plugin keeps the code."
 msgstr ""
 
 #: inc/impostazioni.php
@@ -197,4 +197,48 @@ msgstr ""
 
 #: inc/pubblica-admin.php
 msgid "Disconnecting leaves every published page on your site."
+msgstr ""
+
+#: inc/impostazioni.php
+msgid "Visits from assistants"
+msgstr ""
+
+#: inc/impostazioni.php
+msgid "Count the visits that come from AI assistants (ChatGPT, Perplexity, Gemini and others)"
+msgstr ""
+
+#: inc/impostazioni.php
+msgid "Your public pages load a small script from mador.ai. Like any script from another site, loading it lets mador.ai see the IP address and browser of the visitor, which Mador does not store. The script sends Mador the page and the assistant only when a visitor arrives from an assistant; for other visits it sends nothing more. Private and password-protected pages are left out. No cookies: Mador keeps daily counts, shown in your Mador area next to the measurement. Untick and save to turn it off."
+msgstr ""
+
+#: inc/impostazioni.php
+msgid "When you save the code, the plugin also adds the Mador visits line to your pages: it counts the visits arriving from an AI assistant, and your Mador area shows them next to the measurement. You can turn it off below, under “Visits from assistants”."
+msgstr ""
+
+#: inc/impostazioni.php
+msgid "The visits line is on. You can turn it off here, under “Visits from assistants”."
+msgstr ""
+
+#: inc/visite-admin.php
+msgid "Turn on the count of visits from AI assistants"
+msgstr ""
+
+#: inc/visite-admin.php
+msgid "Mador can add a small line to the pages of this site that counts the visits arriving from ChatGPT, Perplexity, Gemini and other assistants. Your Mador area then shows them next to the measurement. It is off on this site until you turn it on. No cookies, and Mador does not store the IP address of visitors."
+msgstr ""
+
+#: inc/visite-admin.php
+msgid "Turn it on"
+msgstr ""
+
+#: inc/visite-admin.php
+msgid "Not now"
+msgstr ""
+
+#: inc/visite-admin.php
+msgid "What the line sends"
+msgstr ""
+
+#: inc/visite-admin.php
+msgid "Sorry, you are not allowed to do that."
 msgstr ""

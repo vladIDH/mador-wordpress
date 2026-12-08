@@ -1,11 +1,10 @@
 <?php
 /**
- * Settings → Mador: three fields (report code, language, credit link), and
- * a panel that
- * shows what the plugin is doing with them — the real badge, the
- * verification tag, the shortcodes to copy.
+ * Settings → Mador: four fields (report code, language, credit link,
+ * visits line), and a panel that shows what the plugin is doing with them:
+ * the real badge, the verification tag, the shortcodes to copy.
  *
- * Under Settings and not in a top-level menu: a plugin with three fields
+ * Under Settings and not in a top-level menu: a plugin with four fields
  * does not need a place in the sidebar.
  *
  * The form goes through the Settings API: `settings_fields()` prints the
@@ -47,6 +46,7 @@ function mador_registra_impostazioni(): void {
 				'codice' => '',
 				'lingua' => 'it',
 				'fonte'  => false,
+				'visite' => true,
 			),
 		)
 	);
@@ -79,6 +79,15 @@ function mador_registra_impostazioni(): void {
 		'mador_sezione',
 		array( 'label_for' => 'mador_fonte' )
 	);
+
+	add_settings_field(
+		'mador_visite',
+		esc_html__( 'Visits from assistants', 'mador' ),
+		'mador_campo_visite',
+		'mador',
+		'mador_sezione',
+		array( 'label_for' => 'mador_visite' )
+	);
 }
 
 /** The report code field. */
@@ -91,8 +100,15 @@ function mador_campo_codice(): void {
 	);
 	printf(
 		'<p class="description">%s</p>',
-		esc_html__( 'The ten characters at the end of your report address: mador.ai/r/XXXXXXXXXX. You can paste the whole address — the plugin keeps the code.', 'mador' )
+		esc_html__( 'The ten characters at the end of your report address: mador.ai/r/XXXXXXXXXX. You can paste the whole address: the plugin keeps the code.', 'mador' )
 	);
+	// A new install gets the visits line with the code: say so here, where the code is saved.
+	if ( $o['visite'] ) {
+		printf(
+			'<p class="description">%s</p>',
+			esc_html__( 'When you save the code, the plugin also adds the Mador visits line to your pages: it counts the visits arriving from an AI assistant, and your Mador area shows them next to the measurement. You can turn it off below, under “Visits from assistants”.', 'mador' )
+		);
+	}
 }
 
 /** The language field. */
@@ -142,6 +158,26 @@ function mador_campo_fonte(): void {
 	);
 }
 
+/**
+ * The visits line field: a checkbox, ticked on a new install and unticked
+ * on a site updated from 1.2.0 or earlier (`mador_opzioni()`).
+ *
+ * What the line does and does not send is written here, in the readme
+ * ("External services") and in `inc/visite.php`.
+ */
+function mador_campo_visite(): void {
+	printf(
+		'<label for="mador_visite"><input type="checkbox" id="mador_visite" name="%1$s[visite]" value="1"%2$s /> %3$s</label>',
+		esc_attr( MADOR_OPZIONE ),
+		checked( mador_visite(), true, false ),
+		esc_html__( 'Count the visits that come from AI assistants (ChatGPT, Perplexity, Gemini and others)', 'mador' )
+	);
+	printf(
+		'<p class="description">%s</p>',
+		esc_html__( 'Your public pages load a small script from mador.ai. Like any script from another site, loading it lets mador.ai see the IP address and browser of the visitor, which Mador does not store. The script sends Mador the page and the assistant only when a visitor arrives from an assistant; for other visits it sends nothing more. Private and password-protected pages are left out. No cookies: Mador keeps daily counts, shown in your Mador area next to the measurement. Untick and save to turn it off.', 'mador' )
+	);
+}
+
 /** The page. */
 function mador_pagina_impostazioni(): void {
 	if ( ! current_user_can( 'manage_options' ) ) {
@@ -153,6 +189,14 @@ function mador_pagina_impostazioni(): void {
 
 	echo '<div class="wrap">';
 	echo '<h1>Mador</h1>';
+
+	// Back from the dashboard notice's "Turn it on" (`inc/visite-admin.php`).
+	if ( isset( $_GET['mador-visite'] ) && 'accese' === sanitize_key( wp_unslash( $_GET['mador-visite'] ) ) && mador_visite() ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display only.
+		printf(
+			'<div class="notice notice-success is-dismissible"><p>%s</p></div>',
+			esc_html__( 'The visits line is on. You can turn it off here, under “Visits from assistants”.', 'mador' )
+		);
+	}
 
 	// No settings_errors() here: pages under Settings get it from
 	// wp-admin/options-head.php, and a second call prints every notice twice.
